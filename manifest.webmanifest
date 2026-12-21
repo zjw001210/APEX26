@@ -6,6 +6,10 @@
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "display": "standalone",
   "background_color": "#0a0b0e",
   "theme_color": "#0a0b0e",
