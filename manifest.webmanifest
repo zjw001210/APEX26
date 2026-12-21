@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "APEX 26 · 3D 方程式赛车",
+  "short_name": "APEX 26",
+  "description": "3D 方程式赛车，支持触屏驾驶、天气、轮胎与背景音乐。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0b0e",
+  "theme_color": "#0a0b0e",
+  "categories": [
+    "games",
+    "sports"
+  ],
+  "icons": [
+    {
+      "src": "./icons/apex-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/apex-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
