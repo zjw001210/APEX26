@@ -155,21 +155,6 @@ h2{font-size:20px}h2:before{content:"";display:inline-block;width:5px;height:17p
  #studioNav{bottom:3%}
  #studioNav button{min-height:25px}
 }
-@media(max-width:910px) and (orientation:landscape) and (min-width:650px){
- #garage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);grid-template-rows:45px auto}
- header{height:45px}#showroom{position:sticky;top:0;align-self:start}
- #turntable{flex:none;height:max(190px,calc(100dvh - 146px));max-height:54vw}
- #turntable h1{font-size:23px}#turntable .eyebrow{font-size:9px}
- #turntable .title{top:4%}#turntable .drag{display:none}
- #plate{top:4%;padding:3px 7px}#plate strong{font-size:24px}#plate b,#plate em{font-size:10px}
- #studioNav{bottom:2%}#studioNav button{min-height:22px;padding:0 7px;font-size:11px}
- .roster{padding-bottom:10px}.roster .sectioncap{display:none}
- #teams{margin-bottom:9px}#teams button{font-size:12px;padding:9px 0}
- #drivers .portrait{width:34%;height:auto}.driver{height:63px}.driver .info{font-size:12px}.driver .number{font-size:15px;align-self:end;padding:0 5px 7px 0}
- .driver .info small{letter-spacing:.2px;font-size:8px}
- aside{border-left:1px solid var(--line);border-top:none}#settings{gap:15px}
- #track{padding:9px}.selects select{padding:0 24px 0 30px;font-size:12px}.selects label>div{padding:0 7px}
-}
 #gridSummary{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 3px;padding:9px 12px;background:#1a1b22;border:1px solid #30323a;border-radius:8px;font-size:12px;text-align:left}
 #gridSummary span{white-space:nowrap}#gridSummary b{color:#ff737a;font:italic 800 17px Arial;margin-left:7px}#gridSummary small{margin-left:auto;color:#acb0bd;font-size:11px}#gridSummary svg{width:14px;height:14px}
 .tools .homeInstall{width:auto;padding:0 12px;gap:7px;font-size:13px;white-space:nowrap}
@@ -236,6 +221,135 @@ body.raceActive{overflow:hidden;overscroll-behavior:none}body.raceActive #race{h
 @media(max-width:580px){.raceMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.podiumRef td{font:12px Arial;letter-spacing:-.035em}.podiumRef tbody th small{display:block}.historyEntry{padding:9px}.historyMetrics b{font-size:11px}}
 #recoveryPad{position:absolute;z-index:11}#recoveryPad button{height:45px;min-width:90px;color:white;background:#302922ed;border:1px solid #e5bc79b8;border-radius:9px;display:flex;gap:9px;align-items:center;touch-action:none;font-size:14px}
 #recoveryPad b{font:italic 800 19px Arial;color:#ffcf82}#recoveryPad .pressed{background:#6d522f}
+/* Keep header logo strictly inside its layout box so APEX 26 never overlaps 历史记录 */
+.logo{flex:0 0 auto;white-space:nowrap}
+@media(min-width:1081px){.logo{margin-right:22px}}
+@media(max-width:1080px){.logo{transform:none;margin-right:0;letter-spacing:-1px}}
+@media(max-width:760px){.brandtag{display:none}}
+@media(max-width:580px){
+ header{height:50px;padding:0 10px;gap:6px}
+ .logo{font-size:19px;letter-spacing:-1px;margin-right:0;transform:none}
+ .logo svg{width:22px;height:15px;margin-right:3px}
+ #historyAccess{flex:0 0 auto;white-space:nowrap;padding:0 8px;min-height:30px;font-size:12px;gap:3px}
+ #historyAccess svg{display:none}
+ .tools{flex:0 0 auto;gap:2px}
+ .tools button,.tools .help,.tools .homeInstall,.tools .music{width:28px;height:32px;padding:0}
+ .tools svg{width:17px;height:17px}
+}
+@media(max-width:350px){
+ header{padding:0 7px;gap:4px}
+ .logo{font-size:17px}
+ .logo svg{width:19px;height:13px;margin-right:2px}
+ #historyAccess{padding:0 6px;font-size:11px;min-height:28px}
+ .tools{gap:1px}
+ .tools button,.tools .help,.tools .homeInstall,.tools .music{width:25px;height:30px}
+ .tools svg{width:15px;height:15px}
+}
+/* Mobile landscape garage: fit the full showroom and race setup into 100dvh without vertical scroll */
+@media(orientation:landscape) and (max-height:580px) and (min-width:560px) and (max-width:1200px){
+ #garage{display:grid;grid-template-columns:minmax(0,1fr) minmax(355px,1.12fr);grid-template-rows:38px minmax(0,1fr);height:100vh;height:100dvh;min-height:0;overflow:hidden}
+ header{height:38px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));gap:10px}
+ .logo{font-size:19px;transform:none;margin-right:0;letter-spacing:-1px}
+ .logo svg{width:22px;height:15px;margin-right:3px}
+ .brandtag{display:none}
+ #historyAccess{flex:0 0 auto;white-space:nowrap;min-height:26px;padding:0 9px;font-size:11px;gap:4px}
+ #historyAccess svg{display:block;width:13px;height:13px}
+ .tools{flex:0 0 auto;gap:5px}
+ .tools button,.tools .help,.tools .homeInstall,.tools .music{width:28px;height:28px;padding:0;border:1px solid var(--line);background:#191a1f}
+ .tools .help{font-size:0;gap:0}
+ .tools .music span,.tools .homeInstall span{display:none}
+ .tools svg{width:15px;height:15px}
+ #showroom{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;height:100%;position:relative;overflow:hidden}
+ #turntable{flex:1 1 0;min-height:100px;height:auto;max-height:none;position:relative}
+ #turntable .title{top:5px;left:10px;max-width:66%}
+ #turntable .eyebrow{font-size:9px;gap:6px}
+ #turntable .eyebrow b{width:14px;height:8px}
+ #turntable .eyebrow em{height:9px}
+ #turntable h1{font-size:clamp(18px,2.9vw,28px);margin-top:2px}
+ #turntable:not([data-pose="0"]) .title h1{font-size:14px}
+ #turntable .drag{display:none}
+ #plate{top:5px;right:10px;padding:2px 7px;gap:6px}
+ #plate strong{font-size:20px}
+ #plate b,#plate em{font-size:9px;margin-top:1px}
+ #studioNav{bottom:5px;left:10px;padding:2px;gap:2px}
+ #studioNav button{min-height:22px;padding:0 8px;font-size:11px}
+ .step{width:24px;height:32px;top:44%}
+ .step svg{width:16px;height:16px}
+ .roster{flex:0 0 auto;padding:0 10px 6px}
+ .roster .sectioncap{display:none}
+ #teams{margin-bottom:5px}
+ #teams button{padding:5px 0 6px;font-size:11px;gap:4px}
+ #teams button:before{width:10px;height:5px}
+ #drivers{gap:6px}
+ .driver{height:clamp(42px,13dvh,56px);border-radius:8px;padding-right:4px}
+ #drivers .portrait,.driver .portrait{height:100%;width:auto;aspect-ratio:1}
+ .driver .info{font-size:12px;margin-left:5px;line-height:1.2}
+ .driver .info small{font-size:8px;margin-top:1px;letter-spacing:.2px}
+ .driver .number{display:block;font-size:16px;padding:0 4px;align-self:center}
+ .driver.active:after{width:14px;height:14px;font-size:9px}
+ #helmetChoices{margin-top:4px;gap:4px}
+ #helmetChoices>span{font-size:10px;margin-right:2px}
+ #helmetChoices .minor{min-height:22px;padding:1px 7px;font-size:10px}
+ aside{padding:6px max(10px,env(safe-area-inset-right)) 6px 10px;border-left:1px solid var(--line);border-top:0;min-height:0;height:100%;overflow:hidden;display:flex;align-items:stretch}
+ #settings{width:100%;max-width:none;height:100%;max-height:none;margin:0;display:grid;grid-template-columns:1.38fr 1fr;grid-template-rows:auto auto auto auto auto;align-content:space-between;column-gap:7px;row-gap:4px;gap:4px 7px}
+ .sectionhead{grid-column:1;grid-row:1;font-size:13px;gap:5px;min-height:24px}
+ .sectionhead>i svg{width:15px;height:15px}
+ .sectionhead small{display:none}
+ .tiny{width:24px;height:24px}
+ .tiny svg{width:15px;height:15px}
+ #gridSummary{grid-column:2;grid-row:1;margin:0;padding:2px 7px;min-height:24px;gap:4px;font-size:11px;border-radius:6px;min-width:0}
+ #gridSummary b{font-size:13px;margin-left:4px}
+ #gridSummary small{font-size:9px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #gridSummary svg{width:12px;height:12px;flex-shrink:0}
+ #track{grid-column:1;grid-row:2;min-height:0;padding:5px 8px;gap:5px;border-radius:8px;align-items:center}
+ #track .trackcopy{gap:1px;min-width:0}
+ #track .trackcopy small{font-size:9px;letter-spacing:.5px}
+ #track .trackcopy b{font-size:13px;gap:4px}
+ #track .trackcopy span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ #track .route{width:28%;height:34px}
+ #track>svg:last-child{width:14px;height:14px;flex-shrink:0}
+ .sec-level{grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:center;background:#191b22;border:1px solid #2c2e36;border-radius:8px;padding:4px 8px;min-width:0}
+ .sec-level .sectioncap{margin-bottom:4px;font-size:11px;gap:4px}
+ #lv{font-size:10px}
+ #lv b{font-size:13px;margin-left:4px}
+ #level{margin:2px 0;height:4px}
+ #level::-webkit-slider-thumb{width:13px;height:13px}
+ .sec-weather{grid-column:1/-1;grid-row:3;min-width:0}
+ .sec-weather .sectioncap{margin-bottom:3px;font-size:11px}
+ #weather{gap:5px}
+ #weather button{flex-direction:row;gap:4px;padding:4px 2px;font-size:11px;border-radius:6px;min-height:28px;white-space:nowrap}
+ #weather button svg{width:14px;height:14px}
+ .sec-tyres{grid-column:1/-1;grid-row:4;min-width:0}
+ .sec-tyres .sectioncap{margin-bottom:3px;font-size:11px}
+ #recommend{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #tyres{gap:5px}
+ #tyres button{flex-direction:row;gap:4px;padding:4px 2px;font-size:11px;border-radius:6px;min-height:30px;white-space:nowrap}
+ #tyres .tread{width:20px;font-size:10px;flex-shrink:0}
+ #condition{margin-top:3px;font-size:10px;line-height:1.25;min-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .selects{grid-column:1;grid-row:5;gap:6px;align-items:stretch;min-width:0}
+ .selects label{font-size:10px;line-height:1.1;display:flex;flex-direction:column;gap:2px}
+ .selects label>div{margin-top:0;height:28px;padding:0 5px;gap:0;border-radius:6px}
+ .selects label>div>i:first-child{display:none}
+ .selects select{padding:0 18px 0 6px;font-size:11px}
+ .selects svg{width:13px;height:13px}
+ #launch{grid-column:2;grid-row:5;position:relative;bottom:auto;min-height:38px;height:100%;font-size:14px;letter-spacing:1px;gap:6px;border-radius:8px;box-shadow:none}
+ #launch svg{width:18px;height:18px}
+}
+@media(orientation:landscape) and (max-height:580px) and (max-width:740px) and (min-width:560px){
+ #garage{grid-template-columns:minmax(0,.92fr) minmax(336px,1.18fr)}
+ #gridSummary small{display:none}
+ #weather button,#tyres button{font-size:10px;gap:2px}
+ #tyres .tread{width:18px;font-size:9px}
+}
+@media(orientation:landscape) and (max-height:345px) and (min-width:560px){
+ #garage{grid-template-rows:34px minmax(0,1fr)}
+ header{height:34px}
+ aside{padding-top:4px;padding-bottom:4px}
+ #condition{display:none}
+ .sec-weather .sectioncap,.sec-tyres .sectioncap{margin-bottom:2px}
+ #weather button,#tyres button{min-height:25px;padding:2px 1px}
+ #launch{min-height:34px}
+}
 </style>
 </head>
 <body>
@@ -276,10 +390,10 @@ body.raceActive{overflow:hidden;overscroll-behavior:none}body.raceActive #race{h
   <div class="sectionhead"><i data-icon="flag"></i>比赛设置<small>RACE SETUP</small><button class="tiny" title="驾驶辅助与画质" data-action="assist" aria-label="驾驶辅助与画质" data-icon="sliders"></button></div>
   <button id="track" data-action="track"></button>
   <button id="gridSummary" data-action="grid" aria-label="查看发车顺序"></button>
-  <section><div class="sectioncap">天气与时段</div><div id="weather" class="row"></div></section>
-  <section><div class="sectioncap">起步轮胎<span id="recommend"></span></div><div id="tyres" class="row"></div>
+  <section class="sec-weather"><div class="sectioncap">天气与时段</div><div id="weather" class="row"></div></section>
+  <section class="sec-tyres"><div class="sectioncap">起步轮胎<span id="recommend"></span></div><div id="tyres" class="row"></div>
   <div id="condition"></div></section>
-  <section><div class="sectioncap"><label for="level">AI 难度</label><span id="lv"></span></div>
+  <section class="sec-level"><div class="sectioncap"><label for="level">AI 难度</label><span id="lv"></span></div>
     <input type="range" id="level" min="0" max="100" step="1" value="45"></section>
   <div class="row selects"><label>比赛距离<div><i data-icon="laps"></i><select id="laps"></select><i data-icon="down"></i></div></label><label>驾驶视角<div><i data-icon="camera"></i><select id="camera"></select><i data-icon="down"></i></div></label></div>
   <button id="launch" class="go" data-action="start" disabled><span>开始比赛</span><i data-icon="advance"></i></button>
@@ -1495,7 +1609,18 @@ function roundedPath26(path,x,y,w,h,r){
  path.moveTo(x+r,y);path.arcTo(x+w,y,x+w,y+h,r);path.arcTo(x+w,y+h,x,y+h,r);
  path.arcTo(x,y+h,x,y,r);path.arcTo(x,y,x+w,y,r);path.closePath();
 }
-const cfg={driver:0,track:1,tyre:0,weather:'sun',level:45,laps:3,cam:0,helmets:{3:'vegas26'},guide:true,assist:true,brakeAssist:true,auto:false,sound:true,hd:true};
+const cfg={driver:0,track:1,tyre:0,weather:'sun',level:45,laps:3,cam:0,helmets:{3:'vegas26'},guide:true,assist:true,brakeAssist:true,auto:false,sound:true,haptics:true,hd:true};
+const haptic26=(()=>{
+ const patterns={tap:14,primary:22,pedal:16,boost:[18,16,22],impact:[28,22,36],tick:8};
+ let lastAt=0,lastKind='';
+ return function(kind='tap',force=false){
+  if(!cfg.haptics||typeof navigator==='undefined'||typeof navigator.vibrate!=='function')return false;
+  const now=typeof performance!=='undefined'?performance.now():Date.now();
+  if(!force&&kind===lastKind&&now-lastAt<(kind==='tick'?55:28))return false;
+  lastAt=now;lastKind=kind;
+  try{return navigator.vibrate(patterns[kind]??14)}catch(_){return false}
+ };
+})();
 const courses=[],course=i=>courses[i]||(courses[i]=makeCourse(TRACKS[i]));
 let g=null,modal='',paused=false;
 const icons={
@@ -1548,10 +1673,10 @@ function showDialog(id,title,body,wide=false){
 function hideDialog(){modal='';$('overlay').hidden=true;document.body.style.overflow=g?'hidden':''}
 function driverDetail(){const d=DRIVERS[cfg.driver];showDialog('driver',d.full+'  #'+d.number,'<div class="bighelmet">'+portrait(d.id)+'</div><h3>'+d.team.name+' · '+d.team.model+'</h3><p>'+d.helmet+'</p>'+btn('close',0,'go','确认车手'))}
 function guide(){
- showDialog('guide','操作指南','<h3>驾驶</h3><p>按住 ↑ 或 W 加速，↓ 或 S 刹车，← → 或 A D 转向。手机右侧从上到下是 BOOST、油门、刹车，按住 BOOST 会同时给油，松开即停止加速增益。左手控制方向，横屏视野更宽。碰壁后按住 R 或屏幕上的倒车键，车会先减速再倒退，松开即可停车。红灯全部熄灭后起步，默认开启转向辅助和过弯自动减速，两者可在驾驶设置中分别关闭。关闭减速后需提前制动，过快入弯会推头。重刹与转向共用轮胎抓地力，应逐渐松刹入弯。</p><p>C 切换座舱、俯瞰、无遮拦、车尾追踪和车载高位视角，P 预约进站，空格使用 BOOST，Esc 暂停。暂停时可切换天气和驾驶辅助。按 B 或点背景音乐可切换曲目，用新增音乐可一次添加多首本地歌曲。车库中拖动赛车可旋转，点头盔或轮胎可查看局部。车库再点一次已选车手，可放大头盔。若手机不够流畅，可关闭高清渲染与动态阴影。</p><h3>进站与轮胎</h3><p>单圈免强制进站。3 圈及以上赛事在干地需使用两种不同干胎，否则取消成绩。用过半雨胎或全雨胎可豁免。按 PIT 选新胎后，赛车在终点前 210 米自动进站并限速。最迟须在倒数第二圈进站口前预约。换胎也会修复碰撞损伤。</p><h3>2026 规则简化</h3><p>直道自动切换低阻模式。刹车和收油回充电池，按住 BOOST 消耗电量。圈末检测距前车 1 秒以内，下一圈额外获得超车电量。黄旗减速并禁止超车，蓝旗提醒给套圈车让行。多次超出边线、严重追尾与黄旗下超车会罚时。前十名按 25、18、15、12、10、8、6、4、2、1 分计分。</p><p>23 站采用 Formula 1 公布的 2026 最终发车表，点车库中的发车位置可查看本站阵容与来源。若所选车手本站未参赛，会明确标示替补试玩。附加赛道采用模拟排位。车辆使用简化的自行车转向模型、轮胎摩擦圆和随速度增加的下压力，参数未经真车遥测标定。四款高精度赛车模型由 Dave Love SketchFab（Tyler_Dave）制作，按 CC BY 4.0 使用，已调整尺寸、车号、材质、轮胎和操控部件。<a href="https://sketchfab.com/Tyler_Dave" target="_blank" rel="noopener noreferrer">模型作者</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">许可</a>。头盔基础模型由 <a href="https://sketchfab.com/miopass" target="_blank" rel="noopener noreferrer">Miopass</a> 制作，按 CC BY 4.0 使用，并重映射车手涂装。赛道按公开坐标平滑处理，磨损按比赛长度缩放，维修通道与进站时间为游戏模拟。</p>'+btn('close',0,'go','知道了'))
+ showDialog('guide','操作指南','<h3>驾驶</h3><p>按住 ↑ 或 W 加速，↓ 或 S 刹车，← → 或 A D 转向。手机右侧从上到下是 BOOST、油门、刹车，按住 BOOST 会同时给油，松开即停止加速增益。左手控制方向，横屏视野更宽。碰壁后按住 R 或屏幕上的倒车键，车会先减速再倒退，松开即可停车。红灯全部熄灭后起步，默认开启弯道转向辅助和过弯自动减速，两者可在驾驶设置中分别关闭。转向辅助仅在主动打方向过弯时稳定车头，直道不介入，也不会自动拉回最优赛车线。关闭减速后需提前制动，过快入弯会推头。重刹与转向共用轮胎抓地力，应逐渐松刹入弯。</p><p>C 切换座舱、俯瞰、无遮拦、车尾追踪和车载高位视角，P 预约进站，空格使用 BOOST，Esc 暂停。暂停时可切换天气和驾驶辅助。按 B 或点背景音乐可切换曲目，用新增音乐可一次添加多首本地歌曲。车库中拖动赛车可旋转，点头盔或轮胎可查看局部。车库再点一次已选车手，可放大头盔。若手机不够流畅，可关闭高清渲染与动态阴影。</p><h3>进站与轮胎</h3><p>单圈免强制进站。3 圈及以上赛事在干地需使用两种不同干胎，否则取消成绩。用过半雨胎或全雨胎可豁免。按 PIT 选新胎后，赛车在终点前 210 米自动进站并限速。最迟须在倒数第二圈进站口前预约。换胎也会修复碰撞损伤。</p><h3>2026 规则简化</h3><p>直道自动切换低阻模式。刹车和收油回充电池，按住 BOOST 消耗电量。圈末检测距前车 1 秒以内，下一圈额外获得超车电量。黄旗减速并禁止超车，蓝旗提醒给套圈车让行。多次超出边线、严重追尾与黄旗下超车会罚时。前十名按 25、18、15、12、10、8、6、4、2、1 分计分。</p><p>23 站采用 Formula 1 公布的 2026 最终发车表，点车库中的发车位置可查看本站阵容与来源。若所选车手本站未参赛，会明确标示替补试玩。附加赛道采用模拟排位。车辆使用简化的自行车转向模型、轮胎摩擦圆和随速度增加的下压力，参数未经真车遥测标定。四款高精度赛车模型由 Dave Love SketchFab（Tyler_Dave）制作，按 CC BY 4.0 使用，已调整尺寸、车号、材质、轮胎和操控部件。<a href="https://sketchfab.com/Tyler_Dave" target="_blank" rel="noopener noreferrer">模型作者</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">许可</a>。头盔基础模型由 <a href="https://sketchfab.com/miopass" target="_blank" rel="noopener noreferrer">Miopass</a> 制作，按 CC BY 4.0 使用，并重映射车手涂装。赛道按公开坐标平滑处理，磨损按比赛长度缩放，维修通道与进站时间为游戏模拟。</p>'+btn('close',0,'go','知道了'))
 }
 function assists(){
- return [['assist','转向辅助'],['brakeAssist','过弯自动减速'],['guide','动态赛车线'],['auto','自动油门'],['hd','高清渲染与动态阴影'],['sound','引擎与音效']].map(([k,name])=>'<label class="dialogrow">'+name+'<input type="checkbox" data-opt="'+k+'" '+(cfg[k]?'checked':'')+'></label>').join('')
+ return [['assist','弯道转向辅助'],['brakeAssist','过弯自动减速'],['guide','动态赛车线'],['auto','自动油门'],['haptics','按键震动反馈'],['hd','高清渲染与动态阴影'],['sound','引擎与音效']].map(([k,name])=>'<label class="dialogrow">'+name+'<input type="checkbox" data-opt="'+k+'" '+(cfg[k]?'checked':'')+'></label>').join('')
 }
 
 // 2026 final starting-grid tables published by Formula 1. Sources are linked in the game.
@@ -1595,21 +1720,55 @@ const handling26=(()=>{
  const wheelbase=3.4,rear=1.65,gravity=9.81,understeer=.0014;
  const limit=(n,a,b)=>Math.max(a,Math.min(b,n)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
  function step(c,dt,input,road){
-  c.yaw??=0;c.yawRate??=0;c.motion??=c.yaw;c.delta??=0;
-  const speed=c.v,steerMax=.47/(1+speed*.018);
-  let desired=input.steer*steerMax;
-  if(input.assist){
-   const target=Math.atan2((input.targetLane??input.steer*3.8)-c.x,Math.max(12,speed*.8));
+  c.yaw??=0;c.yawRate??=0;c.motion??=c.yaw;c.delta??=0;c.cornerAssist??=0;
+  const speed=c.v,hi=Math.max(0,speed-20);
+  const steerMax=.47/(1+speed*.018+hi*hi*.00062);
+  const rawSteer=limit(input.steer||0,-1,1);
+  // Progressive steering response keeps brief taps calm at high speed while preserving full lock.
+  const shapedSteer=Math.sign(rawSteer)*(.38*Math.abs(rawSteer)+.62*rawSteer*rawSteer);
+  let desired=shapedSteer*steerMax;
+  if(input.targetLane!=null){
+   // AI lane-following controller (independent of player steering assist).
+   const target=Math.atan2(input.targetLane-c.x,Math.max(12,speed*.8));
    desired=Math.atan((wheelbase+understeer*speed*speed)*road.k)+(target-c.motion)*.72-(c.yawRate-speed*road.k)*.12;
+  }else if(input.assist){
+   // Strict corner-only steering assist: never activates on straights, never pulls
+   // c.x back toward any optimal line, and requires active player turn-in for each corner.
+   const absK=Math.abs(road.k),corner=limit((absK-.0024)/.0040,0,1);
+   const turnSign=road.k>0?1:road.k<0?-1:0;
+   const intoTurn=turnSign?limit(rawSteer*turnSign,0,1):0;
+   const counterTurn=turnSign?limit(-rawSteer*turnSign,0,1):0;
+   if(corner>0&&intoTurn>.04&&speed>6){
+    c.cornerAssist=Math.min(1,c.cornerAssist+dt*7.5*Math.max(.5,intoTurn));
+   }else if(counterTurn>.08||corner<=0){
+    c.cornerAssist=Math.max(0,c.cornerAssist-dt*14);
+   }else{
+    c.cornerAssist=Math.max(0,c.cornerAssist-dt*4.5);
+   }
+   const engage=corner*c.cornerAssist;
+   if(engage>0){
+    const curveDelta=Math.atan((wheelbase+understeer*speed*speed)*road.k);
+    const trimAngle=rawSteer*limit(4.4/Math.max(14,speed),.065,.22);
+    const assisted=curveDelta+(trimAngle-c.motion)*.72-(c.yawRate-speed*road.k)*.15;
+    desired=desired*(1-engage)+assisted*engage;
+   }
+  }else{
+   c.cornerAssist=0;
   }
   desired=limit(desired,-steerMax,steerMax);
-  c.delta+=limit(desired-c.delta,-dt*.80,dt*.80);
+  // Faster caster self-aligning return stops the car turning as soon as the button is released.
+  const centering=Math.abs(desired)<Math.abs(c.delta)||(desired*c.delta<0);
+  const steerStep=dt*(centering?1.55:.82);
+  c.delta+=limit(desired-c.delta,-steerStep,steerStep);
   c.wheel=limit(c.delta/.24,-1,1);
-  const off=Math.abs(c.x)>road.width+.3;
+  // Smooth grip transition across kerbs and apron keeps minor off-track excursions recoverable.
+  const excess=Math.max(0,Math.abs(c.x)-(road.width+.3));
+  const off=excess>0;
+  const offGrip=excess<=0?1:excess<1.3?1-.18*(excess/1.3):Math.max(.60,.82-.18*Math.min(1,(excess-1.3)/1.4));
   const aquaplane=input.wet&&c.tyre<3?1-.28*limit((speed-36)/40,0,1):1;
   // Mechanical grip, speed-squared downforce, wet surfaces, tyre wear and damage.
   const aero=Math.min(3.105,.00071*speed*speed)*(c.aero?.83:1)*(1-.28*c.damage);
-  const capacity=gravity*(1.595+aero)*c.grip*(off?.48:1)*aquaplane;
+  const capacity=gravity*(1.595+aero)*c.grip*offGrip*aquaplane;
   const rearShare=limit(.54+(c.ax||0)*.009,.34,.69);
   const electricAcceleration=(c.ersDeltaKW||0)*1000/(800*Math.max(18,speed));
   const engine=14.7-4.5*Math.pow(speed/95,1.5)+electricAcceleration;
@@ -1632,13 +1791,14 @@ const handling26=(()=>{
   c.wheelspin=speed>3&&input.gas&&rearDemand>1.08;
   // Rear traction saturation creates a heading/velocity mismatch. Countersteer
   // changes yaw first, while the velocity vector can rotate only through grip.
-  const rearSlide=c.wheelspin?limit(rearDemand-1,0,1)*Math.abs(c.delta)*.45:0;
+  const rearSlide=c.wheelspin?limit(rearDemand-1,0,1)*Math.abs(c.delta)*.30:0;
   c.yawRate+=Math.sign(c.delta)*rearSlide*dt;
   const slip=wrap(c.yaw-c.motion);
   c.oversteer=speed>8&&Math.abs(slip)>.12;
   c.slip=c.understeer||c.oversteer||c.lockup||c.wheelspin;
   const scrub=Math.min(5,Math.max(0,frontDemand-lateralCapacity)*.035)+Math.abs(slip)*speed*.06;
-  const drag=(speed>.1?1.05+(c.aero?.00106:.00142)*speed*speed:0)+(off?Math.min(4,.45+speed*.22):0);
+  const offDrag=off?Math.min(4.0,(.32+speed*.17)*limit(excess/.9,.25,1)):0;
+  const drag=(speed>.1?1.05+(c.aero?.00106:.00142)*speed*speed:0)+offDrag;
   c.ax=longitudinal-drag-scrub-gravity*road.grade;
   c.v=Math.max(0,speed+c.ax*dt);
   const along=c.v*Math.cos(c.motion)/Math.max(.45,1-road.k*c.x);
@@ -2332,6 +2492,59 @@ function bookBox(c,t){
  return true
 }
 function approach(v,to,n){return v+clamp(to-v,-n,n)}
+const carHull26=[[0,-3.16],[1.04,-2.78],[-1.04,-2.78],[1.11,-1.96],[-1.11,-1.96],[1.10,2.08],[-1.10,2.08],[.70,2.59],[-.70,2.59]];
+function wallLimits26(c,yaw=c.yaw||0){
+ if(typeof roadFence!=='function')return {min:-(g.road+2.2),max:g.road+2.2};
+ const co=Math.cos(yaw),si=Math.sin(yaw);
+ let min=-Infinity,max=Infinity;
+ for(const [lx,lz] of carHull26){
+  const dx=lx*co-lz*si,ds=-lx*si-lz*co;
+  const right=roadFence(g,c.s+ds,1)-.06-dx;
+  const left=-roadFence(g,c.s+ds,-1)+.06-dx;
+  if(right<max)max=right;
+  if(left>min)min=left;
+ }
+ if(min>max){const mid=(min+max)*.5;return {min:mid,max:mid}}
+ return {min,max};
+}
+function enforceWall26(c,allowNotice=true,dt=1/60){
+ if(c.pit)return false;
+ let lim=wallLimits26(c,c.yaw||0);
+ if(c.x<=lim.max&&c.x>=lim.min){
+  c.wallScrape=Math.max(0,(c.wallScrape||0)-dt*2.5);
+  return false;
+ }
+ const side=c.x>lim.max?1:-1;
+ const intoSpeed=Math.max(0,side*(c.vx||c.v*Math.sin(c.motion||0)));
+ const intoYaw=Math.max(0,side*(c.yaw||0));
+ c.wallScrape=Math.min(3,(c.wallScrape||0)+dt);
+ // Deflect heading and velocity along the barrier so nose, wheels and rear wing never clip through.
+ if(side*(c.yaw||0)>.05)c.yaw=side*Math.min(Math.abs(c.yaw)*.32,.12);
+ else if(side*(c.yaw||0)<-.16)c.yaw*=.68;
+ if(side*(c.motion||0)>-.015)c.motion=-side*clamp(.015+intoSpeed*.007,.015,.06);
+ if(side*(c.yawRate||0)>0)c.yawRate*=-.12;else c.yawRate*=.45;
+ if(side*(c.delta||0)>0)c.delta*=.45;
+ // Continuous barrier scrape friction stops wall-riding while keeping brief brushes recoverable.
+ const grind=c.wallScrape>.12?18+c.v*1.45:8+c.v*.45;
+ c.v=Math.max(0,c.v-grind*dt);
+ if(c.wallScrape>.35)c.v=Math.min(c.v,3.2);
+ c.vx=c.v*Math.sin(c.motion||0);
+ c.vy=c.v*Math.sin(Math.atan2(Math.sin((c.motion||0)-(c.yaw||0)),Math.cos((c.motion||0)-(c.yaw||0))));
+ lim=wallLimits26(c,c.yaw||0);
+ c.x=side>0?Math.max(lim.min,Math.min(c.x,lim.max-.02)):Math.min(lim.max,Math.max(c.x,lim.min+.02));
+ if(c.me&&allowNotice){
+  if(intoSpeed>2.2||intoYaw>.15||c.wallScrape>.16||c.v<16){c.wallRecovery=true;c.wallAt=c.s}
+  if(g.time-c.contact>1){
+   const hard=intoSpeed>4.5||intoYaw>.24;
+   c.v*=hard?clamp(.82-intoSpeed*.024,.48,.82):.92;
+   if(hard)c.damage=Math.min(1,c.damage+clamp(.04+intoSpeed*.006,.04,.14));
+   c.contact=g.time;cue('hit');
+   if(typeof haptic26==='function')haptic26('impact',true);
+   if(c.wallRecovery)msg('碰到护栏 · 按住 R 倒车',3.5,'brake','wall');
+  }
+ }
+ return true;
+}
 function reverseFromWall26(c,dt,k){
  const wants=held('reverse'),brake=held('brake');
  if(!c.wallRecovery||c.pit||(!wants&&!c.reversing))return false;
@@ -2345,8 +2558,12 @@ function reverseFromWall26(c,dt,k){
  c.yawRate=-c.v*Math.tan(c.delta)/3.4;
  c.yaw=Math.atan2(Math.sin(c.yaw+(c.yawRate-k*c.progressSpeed)*dt),Math.cos(c.yaw+(c.yawRate-k*c.progressSpeed)*dt));
  c.vx=-c.v*Math.sin(c.yaw);c.x+=c.vx*dt;c.motion=c.yaw;c.vy=0;c.ax=0;c.slip=false;
- const limit=typeof roadFence==='function'?Math.max(g.road+.28,roadFence(g,c.s,Math.sign(c.x))-.98):g.road+3;
- c.x=clamp(c.x,-limit,limit);
+ let lim=wallLimits26(c,c.yaw);
+ if(c.x>lim.max||c.x<lim.min){
+  c.yaw*=.75;c.motion=c.yaw;
+  lim=wallLimits26(c,c.yaw);
+  c.x=clamp(c.x,lim.min,lim.max);
+ }
  if(!c.reversing){c.reverseSpeed=0;c.v=0}
  return true;
 }
@@ -2406,7 +2623,7 @@ function drive(c,dt){
  c.aero=straight&&!yellow&&c.v>45&&!wet;
  let steer=0,gas=false,brake=false,aim=0;
  if(c.me){
-  if(c.wallRecovery&&!c.reversing&&c.v>5&&(Math.abs(c.x)<g.road-.35||c.s-c.wallAt>25))c.wallRecovery=false;
+  if(c.wallRecovery&&!c.reversing&&c.v>5&&Math.abs(c.x)<g.road-.35)c.wallRecovery=false;
   if(reverseFromWall26(c,dt,k))return;
   steer=(held('right')?1:0)-(held('left')?1:0);gas=held('gas')||cfg.auto||(g.touch&&held('boost'));brake=held('brake');
   if(c.wallRecovery&&held('reverse')){gas=false;brake=true}
@@ -2415,19 +2632,14 @@ function drive(c,dt){
   let braking=brake?1:0;
   if(cfg.brakeAssist&&c.v>aim){braking=Math.max(braking,clamp((c.v-aim)*.16,0,1));gas=false}
   if(cfg.brakeAssist&&yellow&&c.v>35){braking=1;gas=false}
-  c.steer=approach(c.steer,steer,dt*(steer?4.7:7.5));
+  c.steer=approach(c.steer,steer,dt*(steer?(steer*c.steer<0?9.5:4.1):8.5));
   brake=braking>0;
   hybridPower26(c,dt,gas,brake,c.boost,straight,g.L);
   handling26.step(c,dt,{steer:c.steer,assist:cfg.assist,brake:braking,gas:gas&&!brake,wet},{k,width:g.road,grade:g.grade?.(c.s)||0});
   const nextOff=Math.abs(c.x)>g.road+.8;
   if(nextOff&&!c.off){c.cut++;c.badLap=true;if(c.cut>=4&&c.cut%2===0)penalty(c,5,'多次越界');else msg('赛道限制 · 第 '+c.cut+' 次越界',4,'limit')}
   c.off=nextOff;
-  const wall=typeof roadFence==='function'?Math.max(g.road+.28,roadFence(g,c.s,Math.sign(c.x))-.98):g.road+3;
-  if(Math.abs(c.x)>wall){
-   c.wallRecovery=true;c.wallAt=c.s;
-   c.x=Math.sign(c.x)*(wall-.1);c.vy*=-.2;c.yawRate*=.3;
-   if(g.time-c.contact>1){c.v*=.55;c.damage=Math.min(1,c.damage+.12);c.contact=g.time;cue('hit');msg('碰到护栏 · 按住 R 倒车',3.5,'brake','wall')}
-  }
+  enforceWall26(c,true,dt);
  }else{
   if(g.time<c.delay)return;
   const lane=(c.grid%2?1:-1)*(2.5+.25*Math.sin(g.time+c.id));
@@ -2458,6 +2670,7 @@ function drive(c,dt){
   gas=c.v<aim;brake=c.v>aim+.4;
   hybridPower26(c,dt,gas,brake,c.boost,straight,g.L);
   handling26.step(c,dt,{steer:0,targetLane:laneTarget,assist:true,brake:brake?clamp((c.v-aim)*.16,0,1):0,gas:gas&&!brake,wet},{k,width:g.road,grade:g.grade?.(c.s)||0});
+  enforceWall26(c,false,dt);
  }
  c.braking=brake;c.gas=gas&&!brake;if(brake)c.boost=false;
 
@@ -2477,9 +2690,10 @@ function contact(){
    else{b.s-=4.91+gap;b.v=Math.min(b.v,p.v*.97)}
   }else{
    const f=(b.x>=p.x?1:-1)*(2.07-sep);p.x-=f*.52;b.x+=f*.48;p.vx=-f*1.3;p.motion-=Math.atan2(f*1.3,Math.max(8,p.v));p.yawRate-=f*.14;
+   enforceWall26(p,true);enforceWall26(b,false);
   }
   if(g.time-p.contact>1.25){
-   p.contact=g.time;cue('hit');
+   p.contact=g.time;cue('hit');if(typeof haptic26==='function')haptic26('impact',true);
    if(closing>16){
     p.v*=.78;p.damage=Math.min(1,p.damage+.22);g.yellow=g.time+5;
     if(gap>2)penalty(p,5,'追尾 · 黄旗');
@@ -6115,7 +6329,8 @@ function makeStage(g){
   }else if(mode===3){
    const back=ratio<1?8.5:7.4;
    const pos=course.sample(p.s-back);
-   eye.position.set(pos.x-Math.sin(pos.a)*p.x,g.height(p.s-back)+g.tilt(p.s-back)*p.x+3.18,pos.y+Math.cos(pos.a)*p.x);
+   const camX=typeof roadFence==='function'?clamp(p.x,-(roadFence(g,p.s-back,-1)-.65),roadFence(g,p.s-back,1)-.65):p.x;
+   eye.position.set(pos.x-Math.sin(pos.a)*camX,g.height(p.s-back)+g.tilt(p.s-back)*camX+3.18,pos.y+Math.cos(pos.a)*camX);
    camTarget.copy(base).addScaledVector(ahead,5.05).addScaledVector(up,.78);
    eye.up.copy(worldUp);eye.lookAt(camTarget);fov=clamp(54/Math.sqrt(ratio/1.6),47,80);
   }else{
@@ -6726,7 +6941,7 @@ function act(action,val){
  case 'weather':if(g){g.weather=val;document.querySelector('.weathers').innerHTML=weatherButtons(val);paint()}else{cfg.weather=val;cfg.tyre=recommended();refresh()}break;
  case 'tyre':cfg.tyre=n;refresh();break;
  case 'guide':guide();break;
- case 'assist':showDialog('assist','驾驶设置',assists()+'<p style="margin-top:14px">转向与减速可以分别设置。关闭过弯自动减速后，需提前制动。入弯过快会推头，重刹会占用转向抓地力，湿地更容易滑出赛道。</p>'+btn('close',0,'go','完成'));break;
+ case 'assist':showDialog('assist','驾驶设置',assists()+'<p style="margin-top:14px">弯道转向辅助只在你主动转向入弯时辅助稳定过弯，直道不介入，也不会自动把车拉回最优赛车线。关闭过弯自动减速后，需提前制动，入弯过快会推头，重刹会占用转向抓地力。</p>'+btn('close',0,'go','完成'));break;
  case 'track':showDialog('tracks','选择赛道','<p>2026 赛季 · 23 站大奖赛与 2 条附加赛道</p><div class="circuitgrid">'+TRACKS.map((t,i)=>btn('choose',i,'circuit',card(i,true),i===cfg.track)).join('')+'</div>',true);break;
  case 'choose':cfg.track=n;if(cfg.laps>10)cfg.laps=TRACKS[n].laps;hideDialog();refresh();break;
  case 'start':begin();break;
@@ -6739,8 +6954,28 @@ function act(action,val){
  case 'book':if(bookBox(g.p,n)){$('box').classList.add('planned');msg('已预约 · '+TYRES[n].name+'，届时自动进站',3)}resume();break
  }
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){b.blur();act(b.dataset.action,b.dataset.val)}else if(e.target===$('overlay'))closePanel()});
+function buttonHapticKind26(el){
+ if(!el)return null;
+ if(el.matches('[data-hold]'))return el.dataset.hold==='boost'?'boost':'pedal';
+ if(el.matches('.go,#launch'))return 'primary';
+ return 'tap';
+}
+let lastPointerHaptic26=0;
+document.addEventListener('pointerdown',e=>{
+ const el=e.target.closest?.('button:not([disabled]),summary,select,input[type=checkbox],input[type=range]');
+ if(!el)return;
+ if(el.matches('[data-hold]')&&(!g||paused))return;
+ const kind=buttonHapticKind26(el);
+ if(kind){lastPointerHaptic26=performance.now();haptic26(kind,el.matches('[data-hold]'))}
+},{capture:true,passive:true});
+document.addEventListener('click',e=>{
+ const interactive=e.target.closest?.('button:not([disabled]),summary');
+ if(interactive&&performance.now()-lastPointerHaptic26>90)haptic26(buttonHapticKind26(interactive));
+ const b=e.target.closest('[data-action]');
+ if(b){b.blur();act(b.dataset.action,b.dataset.val)}else if(e.target===$('overlay'))closePanel()
+});
 document.addEventListener('change',e=>{
+ if(e.target.matches?.('select,input[type=checkbox]'))haptic26('tap');
  const key=e.target.dataset.opt;if(!key)return;
  if(key==='sound')toggleSound(e.target.checked);else cfg[key]=e.target.checked;
  if(g){g.guide=cfg.guide;resize()}
@@ -6767,8 +7002,11 @@ document.querySelectorAll('[data-hold]').forEach(b=>{
  b.addEventListener('pointermove',e=>{
   if(!b.hasPointerCapture(e.pointerId)||!g||paused)return;
   const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-hold]');
-  if(target&&target.parentElement===bank)holds.set(e.pointerId,target.dataset.hold);
-  else{const r=bank.getBoundingClientRect();if(e.clientX<r.left-14||e.clientX>r.right+14||e.clientY<r.top-14||e.clientY>r.bottom+14)holds.delete(e.pointerId)}
+  if(target&&target.parentElement===bank){
+   const prevHold=holds.get(e.pointerId),nextHold=target.dataset.hold;
+   holds.set(e.pointerId,nextHold);
+   if(nextHold!==prevHold)haptic26(nextHold==='boost'?'boost':'pedal',true);
+  }else{const r=bank.getBoundingClientRect();if(e.clientX<r.left-14||e.clientX>r.right+14||e.clientY<r.top-14||e.clientY>r.bottom+14)holds.delete(e.pointerId)}
   updateHeldButtons26();
  });
  for(const type of ['pointercancel','lostpointercapture','pointerup'])b.addEventListener(type,e=>{holds.delete(e.pointerId);updateHeldButtons26()})
@@ -6782,7 +7020,7 @@ for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEve
 window.addEventListener('blur',()=>{clearControls();if(g&&!paused&&!g.touch)pauseMenu()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&g&&!paused)pauseMenu()});
 window.addEventListener('pagehide',()=>raceRecovery26.save(g,true));
-$('level').oninput=e=>setLevel(+e.target.value);
+$('level').oninput=e=>{setLevel(+e.target.value);haptic26('tick')};
 $('laps').onchange=e=>{cfg.laps=+e.target.value;refresh()};
 $('camera').innerHTML=VIEWS.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
 $('camera').onchange=e=>cfg.cam=+e.target.value;
@@ -6812,6 +7050,7 @@ if(!window.PointerEvent){
   const btn=event.target.closest('[data-hold]');if(!btn)return;
   event.preventDefault();
   for(const touch of event.changedTouches)holds.set(touch.identifier,btn.dataset.hold);
+  haptic26(btn.dataset.hold==='boost'?'boost':'pedal',true);
   updateHeldButtons26();
  },{passive:false});
  for(const type of ['touchend','touchcancel'])pedals.addEventListener(type,event=>{
