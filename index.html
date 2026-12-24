@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/apex-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apex-180.png">
-<style>:root{color-scheme:dark;--red:#ff303b;--bg:#090a0d;--panel:#111216;--line:#2c2e34;--muted:#a2a5b0;--team:#ff2f36;--head:clamp(60px,8.5vh,84px);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:#f7f8fa}
+<style>:root{color-scheme:dark;--red:#ff303b;--bg:#090a0d;--panel:#111216;--line:#2c2e34;--muted:#a2a5b0;--team:#ff2f36;--head:clamp(60px,8.5vh,84px);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#0d0e11;color:#f7f8fa}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{background:#0d0e11;min-height:100%}body,h1,h2,h3,p{margin:0}body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}button,select,input{font:inherit;color:inherit;cursor:pointer;border:none;outline-offset:3px;touch-action:manipulation}button{background:none;padding:0;display:flex;align-items:center;justify-content:center;transition:background .16s,color .16s,border-color .16s,filter .16s}button:hover{filter:brightness(1.24)}button:active{filter:brightness(.86)}button:focus-visible,select:focus-visible{outline:2px solid white}button svg,i svg{display:block;width:20px;height:20px;flex-shrink:0}i{display:inline-block;font-style:normal}small,.brandtag span{font:700 10px Arial;letter-spacing:2px;color:#818590}button,select{font-weight:600}button>*{pointer-events:none}button[disabled]{opacity:.45;cursor:default}[hidden]{display:none!important}
 #garage{display:grid;grid-template-columns:minmax(0,1fr) clamp(408px,35.5vw,600px);grid-template-rows:calc(var(--head) + env(safe-area-inset-top)) auto;min-height:100vh;min-height:100dvh}
@@ -1687,7 +1687,7 @@ function refresh(){
  const t=TYRES[cfg.tyre],rec=recommended(),bad=(rec>=3||cfg.tyre>=3)&&rec!==cfg.tyre;
  $('recommend').textContent=(TRACKS[cfg.track].wear>=1.2?'高':TRACKS[cfg.track].wear<.95?'低':'中')+'磨损 · 推荐'+TYRES[rec].name;
  $('condition').className=bad?'warning':'';
- $('condition').textContent=bad?(rec<3?'干地使用雨胎会过热，磨损加快':cfg.tyre<3?'湿地使用干胎，易打滑，制动距离增加':'当前雨量更适合'+TYRES[rec].name):t.desc+(cfg.laps>=3&&rec<3?' · 干地须用两种干胎':'');
+ $('condition').textContent=bad?(rec<3?'干地使用雨胎会过热，磨损加快':cfg.tyre<3?'湿地使用干胎，易打滑，制动距离增加':'当前雨量更适合'+TYRES[rec].name):t.desc+(cfg.laps>=10&&rec<3?' · 干地须用两种干胎':'');
  $('laps').innerHTML=[[1,'单圈'],[3,'短赛'],[5,'短赛'],[10,'长赛'],[TRACKS[cfg.track].laps,'正赛']].map(([k,v])=>'<option value="'+k+'">'+v+' · '+k+' 圈</option>').join('');
  $('laps').value=cfg.laps;$('camera').value=cfg.cam;
 }
@@ -1699,7 +1699,7 @@ function showDialog(id,title,body,wide=false){
 function hideDialog(){modal='';$('overlay').hidden=true;document.body.style.overflow=g?'hidden':''}
 function driverDetail(){const d=DRIVERS[cfg.driver];showDialog('driver',d.full+'  #'+d.number,'<div class="bighelmet">'+portrait(d.id)+'</div><h3>'+d.team.name+' · '+d.team.model+'</h3><p>'+d.helmet+'</p>'+btn('close',0,'go','确认车手'))}
 function guide(){
- showDialog('guide','操作指南','<h3>驾驶</h3><p>按住 ↑ 或 W 加速，↓ 或 S 刹车，← → 或 A D 转向。手机右侧从上到下是 BOOST、油门、刹车，按住 BOOST 会同时给油，松开即停止加速增益。左手控制方向，横屏视野更宽。碰壁后按住 R 或屏幕上的倒车键，车会先减速再倒退，松开即可停车。红灯全部熄灭后起步，默认开启弯道转向辅助和过弯自动减速，两者可在驾驶设置中分别关闭。转向辅助仅在主动打方向过弯时稳定车头，直道不介入，也不会自动拉回最优赛车线。关闭减速后需提前制动，过快入弯会推头。重刹与转向共用轮胎抓地力，应逐渐松刹入弯。</p><p>C 切换座舱、俯瞰、无遮拦、车尾追踪和车载高位视角，P 预约进站，空格使用 BOOST，Esc 暂停。暂停时可切换天气和驾驶辅助。按 B 或点背景音乐可切换曲目，用新增音乐可一次添加多首本地歌曲。车库中拖动赛车可旋转，点头盔或轮胎可查看局部。车库再点一次已选车手，可放大头盔。若手机不够流畅，可关闭高清渲染与动态阴影。</p><h3>进站与轮胎</h3><p>单圈免强制进站。3 圈及以上赛事在干地需使用两种不同干胎，否则取消成绩。用过半雨胎或全雨胎可豁免。按 PIT 选新胎后，赛车在终点前 210 米自动进站并限速。最迟须在倒数第二圈进站口前预约。换胎也会修复碰撞损伤。</p><h3>2026 规则简化</h3><p>直道自动切换低阻模式。刹车和收油回充电池，按住 BOOST 消耗电量。圈末检测距前车 1 秒以内，下一圈额外获得超车电量。黄旗减速并禁止超车，蓝旗提醒给套圈车让行。多次超出边线、严重追尾与黄旗下超车会罚时。前十名按 25、18、15、12、10、8、6、4、2、1 分计分。</p><p>23 站采用 Formula 1 公布的 2026 最终发车表，点车库中的发车位置可查看本站阵容与来源。若所选车手本站未参赛，会明确标示替补试玩。附加赛道采用模拟排位。车辆使用简化的自行车转向模型、轮胎摩擦圆和随速度增加的下压力，参数未经真车遥测标定。四款高精度赛车模型由 Dave Love SketchFab（Tyler_Dave）制作，按 CC BY 4.0 使用，已调整尺寸、车号、材质、轮胎和操控部件。<a href="https://sketchfab.com/Tyler_Dave" target="_blank" rel="noopener noreferrer">模型作者</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">许可</a>。头盔基础模型由 <a href="https://sketchfab.com/miopass" target="_blank" rel="noopener noreferrer">Miopass</a> 制作，按 CC BY 4.0 使用，并重映射车手涂装。赛道按公开坐标平滑处理，磨损按比赛长度缩放，维修通道与进站时间为游戏模拟。</p>'+btn('close',0,'go','知道了'))
+ showDialog('guide','操作指南','<h3>驾驶</h3><p>按住 ↑ 或 W 加速，↓ 或 S 刹车，← → 或 A D 转向。手机右侧从上到下是 BOOST、油门、刹车，按住 BOOST 会同时给油，松开即停止加速增益。左手控制方向，横屏视野更宽。碰壁后按住 R 或屏幕上的倒车键，车会先减速再倒退，松开即可停车。红灯全部熄灭后起步，默认开启弯道转向辅助和过弯自动减速，两者可在驾驶设置中分别关闭。转向辅助为轻量微辅助，仅在主动打方向过弯时轻微稳定车头，不接管方向，直道不介入，也不会自动拉回最优赛车线。关闭减速后需提前制动，过快入弯会推头。重刹与转向共用轮胎抓地力，应逐渐松刹入弯。</p><p>C 切换座舱、俯瞰、无遮拦、车尾追踪和车载高位视角，P 预约进站，空格使用 BOOST，Esc 暂停。暂停时可切换天气和驾驶辅助。按 B 或点背景音乐可切换曲目，用新增音乐可一次添加多首本地歌曲。车库中拖动赛车可旋转，点头盔或轮胎可查看局部。车库再点一次已选车手，可放大头盔。若手机不够流畅，可关闭高清渲染与动态阴影。</p><h3>进站与轮胎</h3><p>10 圈以下赛事免强制进站。10 圈及以上赛事在干地需使用两种不同干胎，否则取消成绩。用过半雨胎或全雨胎可豁免。按 PIT 选新胎后，赛车在终点前 210 米自动进站并限速。最迟须在倒数第二圈进站口前预约。换胎也会修复碰撞损伤。</p><h3>2026 规则简化</h3><p>直道自动切换低阻模式。刹车和收油回充电池，按住 BOOST 消耗电量。圈末检测距前车 1 秒以内，下一圈额外获得超车电量。黄旗减速并禁止超车，蓝旗提醒给套圈车让行。多次超出边线、严重追尾与黄旗下超车会罚时。前十名按 25、18、15、12、10、8、6、4、2、1 分计分。</p><p>23 站采用 Formula 1 公布的 2026 最终发车表，点车库中的发车位置可查看本站阵容与来源。若所选车手本站未参赛，会明确标示替补试玩。附加赛道采用模拟排位。车辆使用简化的自行车转向模型、轮胎摩擦圆和随速度增加的下压力，参数未经真车遥测标定。四款高精度赛车模型由 Dave Love SketchFab（Tyler_Dave）制作，按 CC BY 4.0 使用，已调整尺寸、车号、材质、轮胎和操控部件。<a href="https://sketchfab.com/Tyler_Dave" target="_blank" rel="noopener noreferrer">模型作者</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">许可</a>。头盔基础模型由 <a href="https://sketchfab.com/miopass" target="_blank" rel="noopener noreferrer">Miopass</a> 制作，按 CC BY 4.0 使用，并重映射车手涂装。赛道按公开坐标平滑处理，磨损按比赛长度缩放，维修通道与进站时间为游戏模拟。</p>'+btn('close',0,'go','知道了'))
 }
 function assists(){
  return [['assist','弯道转向辅助'],['brakeAssist','过弯自动减速'],['guide','动态赛车线'],['auto','自动油门'],['haptics','按键震动反馈'],['hd','高清渲染与动态阴影'],['sound','引擎与音效']].map(([k,name])=>'<label class="dialogrow">'+name+'<input type="checkbox" data-opt="'+k+'" '+(cfg[k]?'checked':'')+'></label>').join('')
@@ -1758,25 +1758,21 @@ const handling26=(()=>{
    const target=Math.atan2(input.targetLane-c.x,Math.max(12,speed*.8));
    desired=Math.atan((wheelbase+understeer*speed*speed)*road.k)+(target-c.motion)*.72-(c.yawRate-speed*road.k)*.12;
   }else if(input.assist){
-   // Strict corner-only steering assist: never activates on straights, never pulls
-   // c.x back toward any optimal line, and requires active player turn-in for each corner.
-   const absK=Math.abs(road.k),corner=limit((absK-.0024)/.0040,0,1);
+   // Subtle micro-assist: keeps player steering primary, lightly damps yaw twitch during active cornering,
+   // never activates on straights, and never pulls c.x back toward any line.
+   const absK=Math.abs(road.k),corner=limit((absK-.0032)/.0052,0,1);
    const turnSign=road.k>0?1:road.k<0?-1:0;
    const intoTurn=turnSign?limit(rawSteer*turnSign,0,1):0;
-   const counterTurn=turnSign?limit(-rawSteer*turnSign,0,1):0;
-   if(corner>0&&intoTurn>.04&&speed>6){
-    c.cornerAssist=Math.min(1,c.cornerAssist+dt*7.5*Math.max(.5,intoTurn));
-   }else if(counterTurn>.08||corner<=0){
-    c.cornerAssist=Math.max(0,c.cornerAssist-dt*14);
+   if(corner>0&&intoTurn>.05&&speed>8){
+    c.cornerAssist=Math.min(1,c.cornerAssist+dt*5.5*Math.max(.4,intoTurn));
    }else{
-    c.cornerAssist=Math.max(0,c.cornerAssist-dt*4.5);
+    c.cornerAssist=Math.max(0,c.cornerAssist-dt*14);
    }
-   const engage=corner*c.cornerAssist;
-   if(engage>0){
+   const micro=corner*c.cornerAssist*.22;
+   if(micro>0){
     const curveDelta=Math.atan((wheelbase+understeer*speed*speed)*road.k);
-    const trimAngle=rawSteer*limit(4.4/Math.max(14,speed),.065,.22);
-    const assisted=curveDelta+(trimAngle-c.motion)*.72-(c.yawRate-speed*road.k)*.15;
-    desired=desired*(1-engage)+assisted*engage;
+    const damped=curveDelta-(c.yawRate-speed*road.k)*.06;
+    desired=desired*(1-micro)+damped*micro;
    }
   }else{
    c.cornerAssist=0;
@@ -2509,7 +2505,7 @@ function postNotice26(race,text,kind='info',key=text,seconds=3,detail=''){
 }
 function msg(text,seconds=3,kind='info',key=text){postNotice26(g,text,kind,key,seconds)}
 function penalty(c,sec,reason){c.penalty+=sec;if(c.me)msg(reason+'  +'+sec+' 秒',5,'penalty','penalty-'+c.penalty)}
-function validTyres(c){return g.laps===1||c.used.has(3)||c.used.has(4)||c.used.size>=2}
+function validTyres(c){return g.laps<10||c.used.has(3)||c.used.has(4)||c.used.size>=2}
 function pitMark(c){return (Math.floor((c.s+210)/g.L)+1)*g.L-210}
 function bookBox(c,t){
  const target=pitMark(c);
@@ -2721,7 +2717,7 @@ function drive(c,dt){
  c.braking=brake;c.gas=gas&&!brake;if(brake)c.boost=false;
 
  const factor=(c.tyre>=3&&!wet)?3.6:wrong?1.45:1;
- c.wear=Math.min(1,c.wear+(c.v*dt/g.L)*t.life*g.track.wear*factor*(1+(c.slip?.55:0)+.15*Math.abs(c.steer))/Math.max(5.8,g.laps*.75));
+ c.wear=Math.min(1,c.wear+(c.v*dt/g.L)*t.life*g.track.wear*factor*(1+(c.slip?.55:0)+.15*Math.abs(c.steer))/Math.max(10.5,g.laps*.78));
 }
 function contact(dt=1/90){
  const p=g.p;if(p.pit||p.done)return;
@@ -6625,7 +6621,7 @@ function pauseMenu(){
 function pitMenu(){
  suspend();
  const c=g.p,possible=!c.pit&&pitMark(c)+210<g.finish;
- showDialog('pit','进站策略','<p>'+TYRES[c.tyre].name+'剩余 '+round((1-c.wear)*100)+'%　胎温 '+round(c.temp)+' °C　损伤 '+round(c.damage*100)+'%<br>已用配方　'+[...c.used].map(i=>TYRES[i].name).join(' / ')+'　'+(validTyres(c)?'规则已满足':'需换另一种干胎')+'</p>'+(possible?'<h3>预约新胎 · 推荐'+TYRES[recommended(g.weather)].name+'</h3><div class="row">'+tyres(c.plan,'book')+'</div><p>距进站入口 '+round(pitMark(c)-c.s)+' 米。点选后自动进站，限速 '+round(g.pitSpeed*3.6)+' km/h。本站换胎约 '+(2.5+c.damage*4).toFixed(1)+' 秒，另计通道时间。</p>'+(c.plan>=0?btn('cancelpit',0,'minor','取消预约'):''):'<p>'+(c.pit?'正在维修区，操作已锁定。':'本场已无可用进站窗口。')+'</p>')+btn('close',0,'go','继续比赛'))
+ showDialog('pit','进站策略','<p>'+TYRES[c.tyre].name+'剩余 '+round((1-c.wear)*100)+'%　胎温 '+round(c.temp)+' °C　损伤 '+round(c.damage*100)+'%<br>已用配方　'+[...c.used].map(i=>TYRES[i].name).join(' / ')+'　'+(g.laps<10?'免强制进站':validTyres(c)?'规则已满足':'需换另一种干胎')+'</p>'+(possible?'<h3>预约新胎 · 推荐'+TYRES[recommended(g.weather)].name+'</h3><div class="row">'+tyres(c.plan,'book')+'</div><p>距进站入口 '+round(pitMark(c)-c.s)+' 米。点选后自动进站，限速 '+round(g.pitSpeed*3.6)+' km/h。本站换胎约 '+(2.5+c.damage*4).toFixed(1)+' 秒，另计通道时间。</p>'+(c.plan>=0?btn('cancelpit',0,'minor','取消预约'):''):'<p>'+(c.pit?'正在维修区，操作已锁定。':'本场已无可用进站窗口。')+'</p>')+btn('close',0,'go','继续比赛'))
 }
 
 // Added songs are stored in this browser. Built-in recordings stay in the HTML.
@@ -7000,7 +6996,7 @@ function act(action,val){
  case 'weather':if(g){g.weather=val;document.querySelector('.weathers').innerHTML=weatherButtons(val);syncThemeColor26();paint()}else{cfg.weather=val;cfg.tyre=recommended();refresh()}break;
  case 'tyre':cfg.tyre=n;refresh();break;
  case 'guide':guide();break;
- case 'assist':showDialog('assist','驾驶设置',assists()+'<p style="margin-top:14px">弯道转向辅助只在你主动转向入弯时辅助稳定过弯，直道不介入，也不会自动把车拉回最优赛车线。关闭过弯自动减速后，需提前制动，入弯过快会推头，重刹会占用转向抓地力。</p>'+btn('close',0,'go','完成'));break;
+ case 'assist':showDialog('assist','驾驶设置',assists()+'<p style="margin-top:14px">弯道转向辅助已调为轻量微辅助，只在主动转向入弯时轻微稳定车头，不接管方向，直道不介入，也不会自动拉回最优赛车线。关闭过弯自动减速后，需提前制动，入弯过快会推头，重刹会占用转向抓地力。</p>'+btn('close',0,'go','完成'));break;
  case 'track':showDialog('tracks','选择赛道','<p>2026 赛季 · 23 站大奖赛与 2 条附加赛道</p><div class="circuitgrid">'+TRACKS.map((t,i)=>btn('choose',i,'circuit',card(i,true),i===cfg.track)).join('')+'</div>',true);break;
  case 'choose':cfg.track=n;if(cfg.laps>10)cfg.laps=TRACKS[n].laps;hideDialog();refresh();break;
  case 'start':begin();break;
